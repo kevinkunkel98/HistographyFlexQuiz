@@ -1,0 +1,1 @@
+import"./QuizEngine.Cg3ExSrp.js";import{B as e,D as t,k as n,o as r,t as i,x as a,y as o}from"./client.BrlCwBMz.js";var s=a(`<div class="flag-card svelte-1ey4v0k"><img draggable="false" class="svelte-1ey4v0k"/></div>`);function c(a,c){let l=i(c,`alt`,3,`Flag`);var u=s(),d=n(u);e(u),t(()=>{r(d,`src`,c.src),r(d,`alt`,l())}),o(a,u)}export{c as t};

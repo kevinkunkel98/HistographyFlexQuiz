@@ -1,0 +1,190 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · Weird Flex Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="parchment-frame">
+      <svg class="corner corner-tl" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish" /></svg>
+      <svg class="corner corner-tr" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish" /></svg>
+      <svg class="corner corner-bl" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish" /></svg>
+      <svg class="corner corner-br" viewBox="0 0 60 60" aria-hidden="true"><use href="#flourish" /></svg>
+      <div class="page">
+        <slot />
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <g id="flourish">
+          <path d="M4,56 C4,30 8,18 22,10 C32,4 44,4 56,4" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <path d="M4,56 C10,44 12,34 12,24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7" />
+          <circle cx="56" cy="4" r="2.6" fill="currentColor" />
+          <circle cx="22" cy="10" r="1.6" fill="currentColor" opacity="0.8" />
+          <path d="M4,56 C4,52 6,50 10,50" fill="none" stroke="currentColor" stroke-width="1.4" />
+        </g>
+      </defs>
+    </svg>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --parchment: #f2e2b8;
+    --parchment-dark: #e2cd97;
+    --ink: #2b1d0e;
+    --ink-soft: #4a3620;
+    --sepia: #8a6d3b;
+    --sepia-dark: #5c4522;
+    --gold: #b8862f;
+    --gold-bright: #d9a441;
+    --correct: #3f6b3a;
+    --wrong: #8c3a2b;
+    --shadow: rgba(43, 29, 14, 0.4);
+    --font-display: "Cinzel", Georgia, serif;
+    --font-deco: "Cinzel Decorative", "Cinzel", Georgia, serif;
+    --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-caption: "IM Fell English SC", "Cinzel", Georgia, serif;
+    --font-italic: "IM Fell English", Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(ellipse 60% 45% at 8% 6%, rgba(140, 58, 43, 0.10), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 95% 100%, rgba(92, 69, 34, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 88% 8%, rgba(184, 134, 47, 0.10), transparent 55%),
+      radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(43, 29, 14, 0.16) 100%),
+      repeating-linear-gradient(90deg, rgba(43, 29, 14, 0.02) 0px, rgba(43, 29, 14, 0.02) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(0deg, rgba(43, 29, 14, 0.02) 0px, rgba(43, 29, 14, 0.02) 1px, transparent 1px, transparent 3px);
+    background-attachment: fixed;
+  }
+
+  .parchment-frame {
+    position: relative;
+    max-width: 1040px;
+    margin: 1.25rem auto;
+    border: 1px solid var(--sepia-dark);
+    box-shadow:
+      0 0 0 6px var(--parchment),
+      0 0 0 7px var(--sepia-dark),
+      0 10px 30px var(--shadow);
+  }
+
+  .corner {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    color: var(--sepia-dark);
+    opacity: 0.75;
+    z-index: 1;
+  }
+  .corner-tl { top: 6px; left: 6px; }
+  .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+  .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+  .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.75rem 1.5rem 4rem;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+  }
+
+  a {
+    color: var(--sepia-dark);
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, #f8ecc9, var(--parchment-dark));
+    border: 1px solid var(--sepia-dark);
+    box-shadow:
+      0 0 0 3px var(--parchment),
+      0 0 0 4px var(--gold),
+      0 6px 18px var(--shadow);
+    padding: 1.75rem 1.5rem;
+  }
+
+  button {
+    font-family: var(--font-caption);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid var(--sepia-dark);
+    outline: 1px solid var(--gold);
+    outline-offset: -4px;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color: var(--ink);
+    padding: 0.6rem 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 3px rgba(43, 29, 14, 0.25), 0 3px 6px var(--shadow);
+    transition: box-shadow 0.12s ease, transform 0.08s ease;
+  }
+
+  button:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(43, 29, 14, 0.3), 0 4px 9px var(--shadow);
+  }
+
+  button:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(43, 29, 14, 0.35);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  input[type="text"] {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--sepia-dark);
+    box-shadow: inset 0 2px 4px rgba(43, 29, 14, 0.15);
+    background: #fbf3dd;
+    color: var(--ink);
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: inset 0 2px 4px rgba(43, 29, 14, 0.15), 0 0 0 3px rgba(184, 134, 47, 0.3);
+  }
+</style>

@@ -1,0 +1,29 @@
+{
+  "name": "historyquizzler2",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "prepare-geo": "node scripts/prepare-geo.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^9.0.1",
+    "astro": "^7.2.3",
+    "flag-icons": "^7.5.0",
+    "svelte": "^5.56.9",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "vitest": "^4.1.11",
+    "world-atlas": "^2.0.2"
+  }
+}
