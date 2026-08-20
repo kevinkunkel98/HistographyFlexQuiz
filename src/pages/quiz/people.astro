@@ -5,7 +5,7 @@ import PeopleQuiz from "../../components/quizzes/PeopleQuiz.svelte";
 
 <Layout title="Born & Died">
   <a class="back" href="/">← Back to categories</a>
-  <PeopleQuiz client:load />
+  <PeopleQuiz client:only="svelte" />
 </Layout>
 
 <style>

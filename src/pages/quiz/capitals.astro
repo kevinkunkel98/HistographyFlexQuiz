@@ -5,7 +5,7 @@ import CapitalsQuiz from "../../components/quizzes/CapitalsQuiz.svelte";
 
 <Layout title="Capitals">
   <a class="back" href="/">← Back to categories</a>
-  <CapitalsQuiz client:load />
+  <CapitalsQuiz client:only="svelte" />
 </Layout>
 
 <style>

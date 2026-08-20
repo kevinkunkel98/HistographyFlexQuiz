@@ -5,7 +5,7 @@ import BordersQuiz from "../../components/quizzes/BordersQuiz.svelte";
 
 <Layout title="Borders">
   <a class="back" href="/">← Back to categories</a>
-  <BordersQuiz client:load />
+  <BordersQuiz client:only="svelte" />
 </Layout>
 
 <style>
